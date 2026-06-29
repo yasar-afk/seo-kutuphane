@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO-Pilot // AI-Powered Technical Audit & Learning Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful gauges -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-plane-departure brand-icon"></i>
+                <div class="brand-text">
+                    <h1>SEO-Pilot</h1>
+                    <span>TECHNICAL & AI HUB</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i> Denetim Paneli
+                </a>
+                <a href="#" class="nav-item" data-tab="crawler">
+                    <i class="fa-solid fa-spider"></i> Site Tarayıcı
+                </a>
+                <a href="#" class="nav-item" data-tab="keywords">
+                    <i class="fa-solid fa-key"></i> Kelime Takipçisi
+                </a>
+                <a href="#" class="nav-item" data-tab="aistudio">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI SEO Stüdyosu
+                </a>
+                <a href="#" class="nav-item" data-tab="compare">
+                    <i class="fa-solid fa-chess-knight"></i> Rakip Karşılaştırma
+                </a>
+                <a href="#" class="nav-item" data-tab="academy">
+                    <i class="fa-solid fa-graduation-cap"></i> SEO Akademi
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="status-dot green"></div>
+                    <span>Sistem Aktif</span>
+                </div>
+                <div class="theme-toggle" id="themeToggleBtn">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Koyu Mod</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h2 id="currentTabTitle">Denetim Paneli</h2>
+                    <p id="currentTabDesc">Web sitenizin teknik SEO durumunu analiz edin.</p>
+                </div>
+                <div class="user-profile">
+                    <span class="user-role">SEO Uzmanı</span>
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                </div>
+            </header>
+
+            <!-- Dynamic Tab Contents -->
+            <div class="tab-container">
+                
+                <!-- TAB 1: DASHBOARD / AUDITOR -->
+                <section id="dashboardTab" class="tab-content active">
+                    <div class="card glass-card search-area">
+                        <h3>Yeni SEO Denetimi Başlat</h3>
+                        <p>Analiz etmek istediğiniz URL adresini girin. Core Web Vitals, E-E-A-T ve GEO optimizasyonları taranacaktır.</p>
+                        <form id="auditForm" class="input-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-globe input-icon"></i>
+                                <input type="url" id="auditUrl" placeholder="https://example.com" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-tag input-icon"></i>
+                                <input type="text" id="auditKeyword" placeholder="Hedef Anahtar Kelime (İsteğe bağlı)">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-magnifying-glass"></i> Analiz Et
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Progress Indicator -->
+                    <div id="auditProgress" class="progress-container hidden">
+                        <div class="progress-header">
+                            <span>Teknik SEO Taraması Yapılıyor...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <p class="progress-subtext">Core Web Vitals verileri Google PageSpeed Insights API üzerinden alınıyor (Bu işlem 15-20 saniye sürebilir).</p>
+                    </div>
+
+                    <!-- Audit Results Area -->
+                    <div id="auditResults" class="hidden">
+                        <!-- Score Row -->
+                        <div class="results-grid-4">
+                            <div class="card score-summary-card">
+                                <h4>Toplam SEO Skoru</h4>
+                                <div class="gauge-wrapper">
+                                    <canvas id="scoreChart"></canvas>
+                                    <div class="score-center" id="scoreCenterVal">0/100</div>
+                                </div>
+                            </div>
+                            <div class="card stat-sub-card">
+                                <div class="stat-header">
+                                    <i class="fa-solid fa-laptop-code text-blue"></i>
+                                    <span>On-Page & Meta</span>
+                                </div>
+                                <div class="stat-val" id="scoreOnPage">0/25</div>
+                                <div class="stat-bar-bg"><div class="stat-bar bg-blue" id="barOnPage" style="width: 0%"></div></div>
+                            </div>
+                            <div class="card stat-sub-card">
+                                <div class="stat-header">
+                                    <i class="fa-solid fa-shield-halved text-green"></i>
+                                    <span>SSL & Güvenlik</span>
+                                </div>
+                                <div class="stat-val" id="scoreSecurity">0/25</div>
+                                <div class="stat-bar-bg"><div class="stat-bar bg-green" id="barSecurity" style="width: 0%"></div></div>
+                            </div>
+                            <div class="card stat-sub-card">
+                                <div class="stat-header">
+                                    <i class="fa-solid fa-file-signature text-orange"></i>
+                                    <span>E-E-A-T Sinyali</span>
+                                </div>
+                                <div class="stat-val" id="scoreEeat">0/25</div>
+                                <div class="stat-bar-bg"><div class="stat-bar bg-orange" id="barEeat" style="width: 0%"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Core Web Vitals Row -->
+                        <div class="card glass-card cwv-container">
+                            <div class="card-header-flex">
+                                <h3>Core Web Vitals (Gerçek Kullanıcı Deneyimi)</h3>
+                                <span class="badge" id="cwvBadge">Ölçülüyor</span>
+                            </div>
+                            <div class="cwv-grid">
+                                <div class="cwv-metric-card" id="cwvCardLcp">
+                                    <div class="metric-title">LCP (En Büyük Zengin İçerikli Boyama)</div>
+                                    <div class="metric-value" id="cwvLcp">--</div>
+                                    <div class="metric-status" id="cwvLcpStatus">Hesaplanıyor</div>
+                                </div>
+                                <div class="cwv-metric-card" id="cwvCardInp">
+                                    <div class="metric-title">INP (Sonraki Boyamayla Etkileşim)</div>
+                                    <div class="metric-value" id="cwvInp">--</div>
+                                    <div class="metric-status" id="cwvInpStatus">Hesaplanıyor</div>
+                                </div>
+                                <div class="cwv-metric-card" id="cwvCardCls">
+                                    <div class="metric-title">CLS (Kümülatif Düzen Kayması)</div>
+                                    <div class="metric-value" id="cwvCls">--</div>
+                                    <div class="metric-status" id="cwvClsStatus">Hesaplanıyor</div>
+                                </div>
+                                <div class="cwv-metric-card" id="cwvCardTtfb">
+                                    <div class="metric-title">TTFB (İlk Bayt Süresi)</div>
+                                    <div class="metric-value" id="cwvTtfb">--</div>
+                                    <div class="metric-status" id="cwvTtfbStatus">Hesaplanıyor</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detail Section tabs -->
+                        <div class="audit-tabs">
+                            <button class="audit-tab-btn active" data-sec="criticals">Kritik Sorunlar (<span id="countCritical">0</span>)</button>
+                            <button class="audit-tab-btn" data-sec="warnings">Uyarılar (<span id="countWarnings">0</span>)</button>
+                            <button class="audit-tab-btn" data-sec="passed">Başarılı Testler (<span id="countPassed">0</span>)</button>
+                        </div>
+
+                        <div class="audit-tabs-content">
+                            <div id="secCriticals" class="audit-sec active">
+                                <ul class="issues-list" id="listCritical"></ul>
+                            </div>
+                            <div id="secWarnings" class="audit-sec">
+                                <ul class="issues-list" id="listWarnings"></ul>
+                            </div>
+                            <div id="secPassed" class="audit-sec">
+                                <ul class="issues-list" id="listPassed"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Export Button -->
+                        <div class="action-footer">
+                            <button class="btn btn-secondary" id="btnExportReport">
+                                <i class="fa-solid fa-file-export"></i> Raporu Dışa Aktar (HTML / PDF)
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: CRAWLER -->
+                <section id="crawlerTab" class="tab-content">
+                    <div class="card glass-card">
+                        <h3>Site İçi Tarama Başlat</h3>
+                        <p>Kök URL'i girerek robots.txt kurallarına uygun olarak iç sayfaları tarayın ve kırık linkleri tespit edin.</p>
+                        <form id="crawlForm" class="input-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-spider input-icon"></i>
+                                <input type="url" id="crawlUrl" placeholder="https://example.com" required>
+                            </div>
+                            <div class="input-wrapper" style="max-width: 150px;">
+                                <input type="number" id="crawlMaxPages" value="30" min="5" max="100">
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="btnStartCrawl">Taramayı Başlat</button>
+                        </form>
+                    </div>
+
+                    <!-- Crawl Progress -->
+                    <div id="crawlProgress" class="progress-container hidden">
+                        <div class="progress-header">
+                            <span>Sitedeki İç Sayfalar Taranıyor...</span>
+                            <button class="btn btn-secondary btn-small" id="btnCancelCrawl">Durdur</button>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar progress-animated" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Crawl Results Summary -->
+                    <div id="crawlSummaryCard" class="card cwv-container hidden" style="margin-top: 20px;">
+                        <h3>Tarama İstatistikleri</h3>
+                        <div class="cwv-grid" style="grid-template-columns: repeat(4, 1fr);">
+                            <div class="cwv-metric-card">
+                                <div class="metric-title">Taranan Sayfa</div>
+                                <div class="metric-value text-blue" id="crawlStatTotal">0</div>
+                            </div>
+                            <div class="cwv-metric-card">
+                                <div class="metric-title">Kırık Link (404/500)</div>
+                                <div class="metric-value text-red" id="crawlStatBroken">0</div>
+                            </div>
+                            <div class="cwv-metric-card">
+                                <div class="metric-title">Yönlendirmeler (301/302)</div>
+                                <div class="metric-value text-orange" id="crawlStatRedirect">0</div>
+                            </div>
+                            <div class="cwv-metric-card">
+                                <div class="metric-title">Robots.txt Engeli</div>
+                                <div class="metric-value text-gray" id="crawlStatBlocked">0</div>
+                            </div>
+                        </div>
+                        <div class="action-footer" style="margin-top: 15px;">
+                            <a href="#" id="btnDownloadCrawlCsv" class="btn btn-secondary"><i class="fa-solid fa-download"></i> CSV Olarak İndir</a>
+                        </div>
+                    </div>
+
+                    <!-- Crawled Pages Table -->
+                    <div class="card glass-card table-card hidden" id="crawlTableCard" style="margin-top: 20px;">
+                        <h3>Taranan Sayfalar</h3>
+                        <div class="table-responsive">
+                            <table class="table" id="crawlTable">
+                                <thead>
+                                    <tr>
+                                        <th>URL</th>
+                                        <th>Durum</th>
+                                        <th>Derinlik</th>
+                                        <th>Sayfa Başlığı</th>
+                                        <th>H1 Başlığı</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: KEYWORDS TRACKER -->
+                <section id="keywordsTab" class="tab-content">
+                    <div class="card glass-card">
+                        <h3>Yeni Anahtar Kelime Takip Et</h3>
+                        <form id="keywordForm" class="input-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-key input-icon"></i>
+                                <input type="text" id="kwInput" placeholder="Örn: seo kütüphanesi" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-link input-icon"></i>
+                                <input type="url" id="kwUrlInput" placeholder="Hedef URL: https://mysite.com/page" required>
+                            </div>
+                            <div class="input-wrapper" style="max-width: 150px;">
+                                <input type="number" id="kwVolumeInput" placeholder="Hacim (Aylık)">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Kelimeyi Ekle</button>
+                        </form>
+                    </div>
+
+                    <div class="card glass-card table-card" style="margin-top: 20px;">
+                        <div class="card-header-flex">
+                            <h3>Takip Listesi</h3>
+                            <a href="/api/export/keywords" class="btn btn-secondary btn-small"><i class="fa-solid fa-download"></i> CSV Dışa Aktar</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table" id="keywordsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Kelime</th>
+                                        <th>Hedef URL</th>
+                                        <th>Arama Hacmi</th>
+                                        <th>Sıralama (Mevcut)</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: AI SEO STUDIO -->
+                <section id="aistudioTab" class="tab-content">
+                    <div class="studio-layout">
+                        <!-- Left Panel: Input Form -->
+                        <div class="card glass-card studio-left">
+                            <h3>AI SEO & Şema Stüdyosu</h3>
+                            <p>Yapay zeka ile meta etiketlerinizi optimize edin, Google SERP görünümlerini simüle edin ve JSON-LD şemaları üretin.</p>
+                            
+                            <div class="studio-tabs">
+                                <button class="studio-tab-btn active" data-studio="serp">SERP & Meta</button>
+                                <button class="studio-tab-btn" data-studio="schema">JSON-LD Şema</button>
+                                <button class="studio-tab-btn" data-studio="geo">GEO Optimizasyonu</button>
+                            </div>
+                            
+                            <!-- SERP Panel -->
+                            <div id="studioSerp" class="studio-sec active">
+                                <div class="form-group">
+                                    <label>Sayfa URL'i</label>
+                                    <input type="url" id="aiUrl" placeholder="https://mysite.com/page">
+                                </div>
+                                <div class="form-group">
+                                    <label>Başlık Önerisi (Meta Title)</label>
+                                    <input type="text" id="aiTitleInput" placeholder="Yazmaya başlayın...">
+                                    <div class="counter-label" id="titleCounter">0 / 60 karakter (0px)</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Açıklama Önerisi (Meta Description)</label>
+                                    <textarea id="aiDescInput" rows="3" placeholder="Yazmaya başlayın..."></textarea>
+                                    <div class="counter-label" id="descCounter">0 / 160 karakter</div>
+                                </div>
+                                <button class="btn btn-primary" id="btnAiSuggest">AI Meta Önerisi Al</button>
+                            </div>
+                            
+                            <!-- Schema Panel -->
+                            <div id="studioSchema" class="studio-sec">
+                                <div class="form-group">
+                                    <label>Şema Türü</label>
+                                    <select id="schemaTypeSelect">
+                                        <option value="faq">FAQPage (Sıkça Sorulan Sorular)</option>
+                                        <option value="article">Article (Makale)</option>
+                                        <option value="product">Product (Ürün)</option>
+                                        <option value="howto">HowTo (Nasıl Yapılır)</option>
+                                        <option value="local_business">LocalBusiness (Yerel İşletme)</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- FAQ Schema Builder Form -->
+                                <div id="schemaFaqForm" class="schema-sub-form">
+                                    <div class="faq-item">
+                                        <input type="text" class="faq-q" placeholder="Soru 1">
+                                        <textarea class="faq-a" placeholder="Cevap 1" rows="2"></textarea>
+                                    </div>
+                                    <div class="faq-item">
+                                        <input type="text" class="faq-q" placeholder="Soru 2">
+                                        <textarea class="faq-a" placeholder="Cevap 2" rows="2"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-primary" style="margin-top: 15px;" id="btnGenerateSchema">Kodu Oluştur</button>
+                            </div>
+                            
+                            <!-- GEO Panel -->
+                            <div id="studioGeo" class="studio-sec">
+                                <div class="form-group">
+                                    <label>Sayfa İçeriği veya Konusu</label>
+                                    <textarea id="geoInputText" rows="6" placeholder="AI Overview veya Perplexity aramasında listelenmek üzere optimize edilmesini istediğiniz makalenizi buraya yapıştırın."></textarea>
+                                </div>
+                                <button class="btn btn-primary" id="btnGenerateGeoSummary">AI GEO Özetini Oluştur</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Panel: Live Previews -->
+                        <div class="studio-right">
+                            <!-- SERP Preview Card -->
+                            <div class="card glass-card preview-card" id="serpPreviewContainer">
+                                <h4>Google SERP Simülatörü</h4>
+                                <div class="serp-mockup">
+                                    <div class="serp-url" id="mockSerpUrl">https://mysite.com/page</div>
+                                    <div class="serp-title" id="mockSerpTitle">Örnek Sayfa Başlığı</div>
+                                    <div class="serp-desc" id="mockSerpDesc">Sayfa meta açıklaması buraya gelecektir. İdeal uzunluk mobil ve masaüstü arama motorlarında doğru görüntülenmeyi sağlar.</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Code / Output Preview Card -->
+                            <div class="card glass-card output-card">
+                                <div class="card-header-flex">
+                                    <h4>Çıktı Sonucu</h4>
+                                    <button class="btn btn-secondary btn-small" id="btnCopyOutput"><i class="fa-solid fa-copy"></i> Kopyala</button>
+                                </div>
+                                <pre class="code-box" id="studioOutputCode">// Sonuçlar burada görüntülenecektir...</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: COMPARE -->
+                <section id="compareTab" class="tab-content">
+                    <div class="card glass-card">
+                        <h3>Rakip Analiz Arenası</h3>
+                        <p>Kendi sayfa URL'niz ile rakip sayfa URL'nizi yan yana karşılaştırın.</p>
+                        <form id="compareForm" class="input-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-circle-check input-icon text-blue"></i>
+                                <input type="url" id="compareUrlA" placeholder="Siteniz (https://mysite.com/page)" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-circle-xmark input-icon text-red"></i>
+                                <input type="url" id="compareUrlB" placeholder="Rakip Site (https://competitor.com/page)" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <input type="text" id="compareKeyword" placeholder="Anahtar Kelime">
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="btnCompare">Karşılaştır</button>
+                        </form>
+                    </div>
+
+                    <div id="compareProgress" class="progress-container hidden" style="margin-top: 15px;">
+                        <div class="progress-header"><span>Rakipler Analiz Ediliyor...</span></div>
+                        <div class="progress-bar-bg"><div class="progress-bar progress-animated" style="width: 100%"></div></div>
+                    </div>
+
+                    <!-- Side by side card comparison -->
+                    <div id="compareResults" class="hidden" style="margin-top: 20px;">
+                        <div class="compare-row">
+                            <div class="compare-col">
+                                <h3 class="compare-site-title text-blue" id="compNameA">Siteniz</h3>
+                                <div class="card comp-card">
+                                    <div class="comp-score-big" id="compScoreA">0</div>
+                                    <div class="comp-metrics-list" id="compListA">
+                                        <!-- Metrics list -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="compare-col">
+                                <h3 class="compare-site-title text-red" id="compNameB">Rakip</h3>
+                                <div class="card comp-card">
+                                    <div class="comp-score-big" id="compScoreB">0</div>
+                                    <div class="comp-metrics-list" id="compListB">
+                                        <!-- Metrics list -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 6: ACADEMY -->
+                <section id="academyTab" class="tab-content">
+                    <div class="academy-layout">
+                        <!-- Left: Lesson List -->
+                        <div class="card glass-card academy-lessons">
+                            <h3>SEO Ders Müfredatı</h3>
+                            <div class="lesson-list">
+                                <a href="#" class="lesson-item active" data-lesson="1">
+                                    <div class="lesson-num">1</div>
+                                    <div class="lesson-info">
+                                        <h4>SEO Nedir ve Arama Motorları Nasıl Çalışır?</h4>
+                                        <span>2026 yılı güncel arama ekosistemi</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="lesson-item" data-lesson="2">
+                                    <div class="lesson-num">2</div>
+                                    <div class="lesson-info">
+                                        <h4>Teknik SEO Temelleri</h4>
+                                        <span>robots.txt, site haritaları ve indeksleme kuralları</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="lesson-item" data-lesson="3">
+                                    <div class="lesson-num">3</div>
+                                    <div class="lesson-info">
+                                        <h4>Core Web Vitals ve INP</h4>
+                                        <span>Yükleme hızı ve etkileşim performansı optimizasyonu</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="lesson-item" data-lesson="4">
+                                    <div class="lesson-num">4</div>
+                                    <div class="lesson-info">
+                                        <h4>Sayfa İçi SEO Kuralları</h4>
+                                        <span>Title, meta açıklamaları, etiketler ve görseller</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="lesson-item" data-lesson="5">
+                                    <div class="lesson-num">5</div>
+                                    <div class="lesson-info">
+                                        <h4>E-E-A-T: Güvenilirlik & Uzmanlık</h4>
+                                        <span>AI çağında arama motoru içerik doğrulama faktörleri</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="lesson-item" data-lesson="6">
+                                    <div class="lesson-num">6</div>
+                                    <div class="lesson-info">
+                                        <h4>GEO (AI Arama Motoru Optimizasyonu)</h4>
+                                        <span>llms.txt, AI Overview alıntı kuralları ve BLUF formatı</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Right: Lesson Reader & Sınav -->
+                        <div class="academy-viewer">
+                            <div class="card glass-card reader-card" id="lessonReader">
+                                <h2 id="lessonTitle">SEO Ders Yükleniyor...</h2>
+                                <hr class="divider">
+                                <div id="lessonContent">
+                                    <!-- Lesson content injects here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Quiz Card -->
+                            <div class="card glass-card quiz-card" style="margin-top: 20px;">
+                                <h3>🏆 SEO Seviye Belirleme Sınavı</h3>
+                                <p>Kendinizi test edin ve öğrendiklerinizi pekiştirin. Yanlış cevaplarda detaylı açıklamalar mevcuttur.</p>
+                                <div id="quizStartArea">
+                                    <button class="btn btn-primary" id="btnStartQuiz">Sınavı Başlat (15 Soru)</button>
+                                </div>
+                                <div id="quizPlayArea" class="hidden">
+                                    <div class="quiz-progress">Soru: <span id="quizQuestionNum">1</span> / 15</div>
+                                    <h4 class="quiz-question" id="quizQuestionText">Soru metni buraya gelecektir.</h4>
+                                    <div class="quiz-options" id="quizOptionsContainer">
+                                        <!-- Options -->
+                                    </div>
+                                    <div class="quiz-feedback hidden" id="quizFeedbackArea">
+                                        <div id="quizFeedbackTitle">Cevap açıklaması</div>
+                                        <p id="quizFeedbackText"></p>
+                                        <button class="btn btn-secondary btn-small" id="btnNextQuestion">Sonraki Soru</button>
+                                    </div>
+                                </div>
+                                <div id="quizScoreArea" class="hidden">
+                                    <h4>Tebrikler! Sınavı Tamamladınız.</h4>
+                                    <div class="quiz-score-val" id="quizFinalScore">0 / 15</div>
+                                    <p id="quizScoreEval">Değerlendirme sonucunuz.</p>
+                                    <button class="btn btn-secondary btn-small" id="btnRestartQuiz">Yeniden Başlat</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
